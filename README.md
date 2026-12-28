@@ -49,7 +49,7 @@ The `sandbox/` directory contains a standalone 2D signal and resonance simulatio
 
 ## Interdisciplinary Foundations
 
-* **Seven Interdisciplinary Foundations [`docs/foundations.md`](docs/foundations.md)** — Systems-theoretical synthesis of selective membranes, acoustic resonance, linguistic boundary translation, and dialogic space.
+* **Seven Principles of Sovereign Boundary Coupling** [`docs/foundations.md`](docs/foundations.md)** — Systems-theoretical synthesis of selective membranes, acoustic resonance, linguistic boundary translation, and dialogic space.
 
 
 ## License & Citation
