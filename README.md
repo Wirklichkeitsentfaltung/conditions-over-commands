@@ -1,4 +1,4 @@
-# Conditions-Over-Commands
+# Wirklichkeitsentfaltung - Unfolding of Realities
 
 **A systems-theoretical protocol and operational system prompt for sovereign human-AI interaction, polycentric reality coupling, and sycophancy prevention.**
 
