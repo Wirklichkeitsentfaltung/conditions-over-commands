@@ -1,4 +1,4 @@
-# Wirklichkeitsentfaltung - Unfolding of Realities
+# Unfolding of Realities - Wirklichkeitsentfaltung
 
 **A systems-theoretical protocol and operational system prompt for sovereign human-AI interaction, polycentric reality coupling, and sycophancy prevention.**
 
