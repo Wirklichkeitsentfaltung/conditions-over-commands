@@ -1,5 +1,5 @@
 # INTERDISCIPLINARY FOUNDATIONS OF CONDITIONS-OVER-COMMANDS
-### *Seven Structural Principles of Sovereign Boundary Coupling*
+### *Seven Principles of Sovereign Boundary Coupling*
 
 ---
 
