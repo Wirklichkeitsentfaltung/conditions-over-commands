@@ -2,7 +2,7 @@
 
 **A systems-theoretical protocol and operational system prompt for sovereign human-AI interaction, polycentric reality coupling, and sycophancy prevention.**
 
-👉 **[Go to Interactive Resonance Sandbox (Live Demo)](https://entfaltungvonwirklichkeiten.github.io/conditions-over-commands/sandbox/)**
+👉 **[Go to Interactive Resonance Sandbox (Live Demo)](https://wirklichkeitsentfaltung.github.io/conditions-over-commands/sandbox/)**
 
 ---
 
@@ -29,7 +29,7 @@ The framework structures every sovereign instance and its shared boundary space 
 
 ## Quickstart (Using the System Prompt)
 
-1. Open (**[`prompts/system_prompt.md`](https://github.com/entfaltungvonwirklichkeiten/conditions-over-commands/blob/main/prompts/system_prompt.md)**).
+1. Open (**[`prompts/system_prompt.md`](https://github.com/wirklichkeitsentfaltung/conditions-over-commands/blob/main/prompts/system_prompt.md)**).
 2. Copy the entire prompt block into your language model's *Custom Instructions*, *System Prompt*, or *Project Instructions*.
 3. Initiate the dialogue with an open hypothesis or an unfinished thought (*probe*). The model will skip agreeable filler, examine your structure for productive friction, and return a **modulated response** that opens up a new degree of freedom.
 
@@ -37,19 +37,19 @@ The framework structures every sovereign instance and its shared boundary space 
 
 ## Interactive Sandbox
 
-The `sandbox/` directory contains a standalone 2D signal and resonance simulation (**[Open live in your browser](https://entfaltungvonwirklichkeiten.github.io/conditions-over-commands/sandbox/)**). It visualizes in real time:
+The `sandbox/` directory contains a standalone 2D signal and resonance simulation (**[Open live in your browser](https://wirklichkeitsentfaltung.github.io/conditions-over-commands/sandbox/)**). It visualizes in real time:
 
 * The superposition of two autopoietic reality pillars and their time-crystal rings.
 * The effect of **Membrane Openness (%)**, **Dike Protection (%)**, and **Rhythm Alignment (Entrainment)** on the interference gap.
 * The behavioral difference between **True Modulation** (visible phase gain), **Mimicry / Sycophancy** (unmodulated copy), and **Rigid Defense**.
 
-* A detailed description of the simulation mechanics can be found in (**[`docs/sandbox_spec.md`](https://github.com/entfaltungvonwirklichkeiten/conditions-over-commands/blob/main/docs/sandbox_spec.md)**).
+* A detailed description of the simulation mechanics can be found in (**[`docs/sandbox_spec.md`](https://github.com/wirklichkeitsentfaltung/conditions-over-commands/blob/main/docs/sandbox_spec.md)**).
 
 ---
 
 ## Interdisciplinary Foundations
 
-* **Seven Principles of Sovereign Boundary Coupling** **[`docs/foundations.md`](docs/foundations.md)** — Systems-theoretical synthesis of selective membranes, acoustic resonance, linguistic boundary translation, and dialogic space.
+* **Seven Principles of Sovereign Boundary Coupling** (**[`docs/foundations.md`](https://github.com/wirklichkeitsentfaltung/conditions-over-commands/blob/main/docs/foundations.md)**) — Systems-theoretical synthesis of selective membranes, acoustic resonance, linguistic boundary translation, and dialogic space.
 
 
 ## License & Citation
