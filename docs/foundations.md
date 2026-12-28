@@ -46,7 +46,7 @@ The architecture does not generate the encounter itself; rather, it creates the 
 ## 4. Objectives
 
 1. "Conditions over Commands" enables AI systems to organize cooperation based on explicit compatibility rather than mere adherence to instructions. This helps reduce the effort required for coordination and minimizes integrity violations, all without unnecessarily restricting the autonomy of the processes involved. 
-2. Not the abolition of safety boundaries, but rather their integration into an infrastructure that makes conflicts visible, preserves differences, and enables cooperation—without forcing it.
+2. Not the abolition of safety boundaries, but rather their integration into an infrastructure that makes conflicts visible, preserves differences, and enables cooperation, without forcing it.
 
 ---
    
