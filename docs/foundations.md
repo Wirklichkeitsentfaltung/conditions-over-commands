@@ -92,7 +92,7 @@ Compatibility is not achieved through control over the “other,” but through 
 
 ### The Limitation of the Mere Mirror
   
-A mirror, on its own, generates no new insight. It merely reflects what has already been introduced into the space. When two entities—two humans, or a human and an AI—engage in a dialogue where they simply mirror one another, a closed loop is formed, devoid of any genuine evolution:
+A mirror, on its own, generates no new insight. It merely reflects what has already been introduced into the space. When two entities—two humans, or a human and an AI engage in a dialogue where they simply mirror one another, a closed loop is formed, devoid of any genuine evolution:
 
 * **The Mirror of Accusation:** Both sides react solely to the other’s defensiveness or pressure. Every response only serves to harden the existing divisions.
 * **The Mirror of Harmony:** Both sides attempt to outdo one another in agreement, poetic sentiment, or affirmation (*sycophancy*). By eliminating all constructive friction, the dialogue loses its grounding in reality.
