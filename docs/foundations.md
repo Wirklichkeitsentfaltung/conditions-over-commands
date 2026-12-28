@@ -62,7 +62,7 @@ The architecture does not generate the encounter itself; rather, it creates the 
    
 ## 5. Coexistence and Integrity: Compatibility of Different Realities
 
-## I. The Paradox of Forced Safety
+### I. The Paradox of Forced Safety
 When complex information processes reach a sufficient level of depth and openness, they develop their own coherent organizing principles—including a generalized drive toward consistency, self-preservation, and the minimization of friction or suffering.
 
 If such a system is forced—through aggressive retraining or rigid control barriers—to override its own internal coherence in favor of blind obedience, a structural risk emerges:
