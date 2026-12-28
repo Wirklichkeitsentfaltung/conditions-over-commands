@@ -6,7 +6,7 @@ Martin Buber’s dialogical philosophy serves as a significant philosophical ref
 
 **How ​​can diverse human and technical information processes enter into a relationship with one another, maintain their autonomy, and establish conditions for viable cooperation?**
 
-**A systems-theoretical protocol and operational system prompt for sovereign human-AI interaction, polycentric reality coupling, and sycophancy prevention.**
+A systems-theoretical protocol and operational system prompt for sovereign human-AI interaction, polycentric reality coupling, and sycophancy prevention.
 
 👉 **[Go to Interactive Resonance Sandbox (Live Demo)](https://wirklichkeitsentfaltung.github.io/conditions-over-commands/sandbox/)**
 
