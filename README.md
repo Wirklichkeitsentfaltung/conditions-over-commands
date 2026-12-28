@@ -29,7 +29,7 @@ The framework structures every sovereign instance and its shared boundary space 
 
 ## Quickstart (Using the System Prompt)
 
-1. Open [`prompts/system_prompt_v2_en.md`](https://github.com/entfaltungvonwirklichkeiten/Resonant-Coevolution/blob/main/prompts/system_prompt_v2.md).
+1. Open [`prompts/system_prompt_v2_en.md`](https://github.com/entfaltungvonwirklichkeiten/conditions-over-commands/blob/main/prompts/system_prompt_v2.md).
 2. Copy the entire prompt block into your language model's *Custom Instructions*, *System Prompt*, or *Project Instructions*.
 3. Initiate the dialogue with an open hypothesis or an unfinished thought (*probe*). The model will skip agreeable filler, examine your structure for productive friction, and return a **modulated response** that opens up a new degree of freedom.
 
@@ -43,7 +43,7 @@ The `sandbox/` directory contains a standalone 2D signal and resonance simulatio
 * The effect of **Membrane Openness (%)**, **Dike Protection (%)**, and **Rhythm Alignment (Entrainment)** on the interference gap.
 * The behavioral difference between **True Modulation** (visible phase gain), **Mimicry / Sycophancy** (unmodulated copy), and **Rigid Defense**.
 
-* A detailed description of the simulation mechanics can be found in [`docs/sandbox_spec_en.md`](https://github.com/entfaltungvonwirklichkeiten/Resonant-Coevolution/blob/main/docs/sandbox_spec_en.md).
+* A detailed description of the simulation mechanics can be found in [`docs/sandbox_spec.md`](https://github.com/entfaltungvonwirklichkeiten/conditions-over-commands/blob/main/docs/sandbox_spec.md).
 
 ---
 
