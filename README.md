@@ -2,19 +2,13 @@
 
 From I–Thou to Conditions for Coexistence
 
-Martin Buber’s dialogical philosophy serves as a significant philosophical reference point for the development of this architecture.
-
-In particular, his understanding of the relationship between "I" and "Thou" as well as the relational "between"—opens up a perspective that transcends the instrumental treatment of the "other."
-
-"Conditions over Commands" does not translate this concept directly into a technical equation; rather, it uses it to formulate a modern architectural question:
+Martin Buber’s dialogical philosophy serves as a significant philosophical reference point for the development of this architecture. In particular, his understanding of the relationship between "I" and "Thou" as well as the relational "between", opens up a perspective that transcends the instrumental treatment of the "other."
 
 **How ​​can diverse human and technical information processes enter into a relationship with one another, maintain their autonomy, and establish conditions for viable cooperation?**
 
 **A systems-theoretical protocol and operational system prompt for sovereign human-AI interaction, polycentric reality coupling, and sycophancy prevention.**
 
 👉 **[Go to Interactive Resonance Sandbox (Live Demo)](https://wirklichkeitsentfaltung.github.io/conditions-over-commands/sandbox/)**
-
-The architecture does not attempt to technically force a genuine dialogical encounter. Instead, it shapes the conditions under which communication, the recognition of diversity, and cooperation become possible.
 
 ---
 
