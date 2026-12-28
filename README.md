@@ -2,7 +2,7 @@
 
 **A systems-theoretical protocol and operational system prompt for sovereign human-AI interaction, polycentric reality coupling, and sycophancy prevention.**
 
-👉 **[Go to Interactive Architecture Sandbox (Live Demo)](https://entfaltungvonwirklichkeiten.github.io/conditions-over-commands/sandbox/)**
+👉 **[Go to Interactive Resonance Sandbox (Live Demo)](https://entfaltungvonwirklichkeiten.github.io/conditions-over-commands/sandbox/)**
 
 ---
 
