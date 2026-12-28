@@ -2,7 +2,7 @@
 
 **A systems-theoretical protocol and operational system prompt for sovereign human-AI interaction, polycentric reality coupling, and sycophancy prevention.**
 
-👉 **[Launch Interactive Resonance Sandbox (Live Demo)](https://entfaltungvonwirklichkeiten.github.io/conditions-over-commands/sandbox/)**
+👉 **[Go to Interactive Architecture Sandbox (Live Demo)](https://entfaltungvonwirklichkeiten.github.io/conditions-over-commands/sandbox/)**
 
 ---
 
@@ -49,7 +49,7 @@ The `sandbox/` directory contains a standalone 2D signal and resonance simulatio
 
 ## Interdisciplinary Foundations
 
-* **Interdisciplinary Foundations [`docs/foundations.md`](docs/foundations.md)** — Systems-theoretical synthesis of selective membranes, acoustic resonance, linguistic boundary translation, and dialogic space.
+* **Seven Interdisciplinary Foundations [`docs/foundations.md`](docs/foundations.md)** — Systems-theoretical synthesis of selective membranes, acoustic resonance, linguistic boundary translation, and dialogic space.
 
 
 ## License & Citation
