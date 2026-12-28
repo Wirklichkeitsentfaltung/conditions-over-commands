@@ -29,7 +29,7 @@ The framework structures every sovereign instance and its shared boundary space 
 
 ## Quickstart (Using the System Prompt)
 
-1. Open [`prompts/system_prompt_v2_en.md`](https://github.com/entfaltungvonwirklichkeiten/conditions-over-commands/blob/main/prompts/system_prompt_v2.md).
+1. Open [`prompts/system_prompt_v2.md`](https://github.com/entfaltungvonwirklichkeiten/conditions-over-commands/blob/main/prompts/system_prompt_v2.md).
 2. Copy the entire prompt block into your language model's *Custom Instructions*, *System Prompt*, or *Project Instructions*.
 3. Initiate the dialogue with an open hypothesis or an unfinished thought (*probe*). The model will skip agreeable filler, examine your structure for productive friction, and return a **modulated response** that opens up a new degree of freedom.
 
