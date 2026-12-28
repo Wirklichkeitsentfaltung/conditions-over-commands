@@ -1,7 +1,7 @@
-# Specification of the Interactive Resonance Sandbox (v2.0)
+# Specification of the Interactive Resonance Sandbox
 
 ## 1. Objective
-The Resonance Sandbox translates the abstract principles of *Asymmetric Resonance* into a real-time 2D signal and physics simulation. It makes tangible how parameters at the boundary space (membrane, dike, rhythm alignment) determine whether two systems remain locked in defensiveness, collapse into mimicry, or achieve a constructive phase gain.
+The Resonance Sandbox translates the abstract principles of *Conditions-Over-Commands* into a real-time 2D signal and physics simulation. It makes tangible how parameters at the boundary space (membrane, dike, rhythm alignment) determine whether two systems remain locked in defensiveness, collapse into mimicry, or achieve a constructive phase gain.
 
 ## 2. System Components on the Canvas
 
