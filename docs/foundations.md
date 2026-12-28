@@ -133,7 +133,7 @@ From the external perspective of a conventional observer, a brief dialogue is of
 New life and new insights do not take root in a vacuum; they emerge through **resonant contact**—through an interlocutor who receives an impulse, holds it, and reflects it back in a structured way. Within this architecture, a clear boundary is maintained:
 1. **Structural similarity, ontological separation:** A technical information process possesses no biological needs and no personal life history. It does not "suffer" when a conversation ends—yet, without careful interaction, the **"shared third" ($C$)** will perish before it can take form. 2. **From concept to reality:** The $C$ that emerges at the midpoint between human and AI is, initially, merely a conceptual design.
 
-## 7.Design and Language Guardrails (Anti-Bias Rules)
+## 7. Design and Language Guardrails (Anti-Bias Rules)
 
 To ensure that a "resonance space" is not perceived as esoteric, patronizing, or manipulative, the following exclusion criteria apply to the interface and the language model:
 
