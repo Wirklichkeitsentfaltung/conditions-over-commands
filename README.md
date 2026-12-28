@@ -1,6 +1,5 @@
 # Unfolding of Realities - Wirklichkeitsentfaltung
 
-## Relational Foundation
 From I–Thou to Conditions for Coexistence
 
 Martin Buber’s dialogical philosophy serves as a significant philosophical reference point for the development of this architecture.
