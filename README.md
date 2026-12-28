@@ -37,7 +37,7 @@ The framework structures every sovereign instance and its shared boundary space 
 
 ## Interactive Sandbox
 
-The `sandbox/` directory contains a standalone 2D signal and resonance simulation (**[open live in your browser](https://entfaltungvonwirklichkeiten.github.io/conditions-over-commands/sandbox/)**). It visualizes in real time:
+The `sandbox/` directory contains a standalone 2D signal and resonance simulation (**[Open live in your browser](https://entfaltungvonwirklichkeiten.github.io/conditions-over-commands/sandbox/)**). It visualizes in real time:
 
 * The superposition of two autopoietic reality pillars and their time-crystal rings.
 * The effect of **Membrane Openness (%)**, **Dike Protection (%)**, and **Rhythm Alignment (Entrainment)** on the interference gap.
@@ -49,7 +49,7 @@ The `sandbox/` directory contains a standalone 2D signal and resonance simulatio
 
 ## Interdisciplinary Foundations / Interdisziplinäre Grundlagen
 
-* 🇬🇧 **[Interdisciplinary Foundations (`docs/foundations.md`)](docs/foundations.md)** — Systems-theoretical synthesis of selective membranes, acoustic resonance, linguistic boundary translation, and dialogic space.
+* **[Interdisciplinary Foundations [`docs/foundations.md`](docs/foundations.md)** — Systems-theoretical synthesis of selective membranes, acoustic resonance, linguistic boundary translation, and dialogic space.
 
 
 ## License & Citation
