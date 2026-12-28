@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asymmetrische Resonanz / Asymmetric Resonance — Sandbox (v2.0)</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #131a26;
+    --border: #233047;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accentA: #38bdf8;
+    --accentB: #a78bfa;
+    --good: #34d399;
+    --warn: #fbbf24;
+    --bad: #f87171;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  header {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--panel);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  header span.badge {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--accentA);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: #0b0f17;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    color: var(--muted);
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-switch button.active {
+    background: var(--accentA);
+    color: #0b0f17;
+  }
+  .workspace {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 16px;
+    padding: 16px;
+    flex: 1;
+  }
+  @media (max-width: 900px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+  .controls {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .control-group label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .control-group label strong {
+    color: var(--text);
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accentA);
+    cursor: pointer;
+  }
+  select, button {
+    background: #1c2536;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  select:hover, button:hover {
+    border-color: var(--accentA);
+  }
+  button.primary {
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    border: none;
+    font-weight: 600;
+    color: #fff;
+    padding: 12px;
+  }
+  button.primary:hover {
+    filter: brightness(1.1);
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: #182030;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: auto;
+  }
+  .metric-card {
+    background: #182030;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+  }
+  .metric-card .title {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .metric-card .val {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .canvas-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    min-height: 560px;
+    display: block;
+  }
+  .status-bar {
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.84rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #0f1520;
+  }
+  .status-highlight { color: var(--good); font-weight: 500; }
+  .status-warn { color: var(--warn); font-weight: 500; }
+  .status-bad { color: var(--bad); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="uiTitle">Architektur der Asymmetrischen Resonanz — Sandbox</h1>
+  <div class="header-right">
+    <span class="badge" id="uiBadge">v2.0 • Polyzentrische Kopplung</span>
+    <div class="lang-switch" role="group" aria-label="Language switch">
+      <button id="btnLangDe" class="active" onclick="setLang('de')">DE</button>
+      <button id="btnLangEn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="workspace">
+  <aside class="controls">
+    <div class="control-group">
+      <label><span id="uiMembraneLabel">Membran-Öffnung (Permeabilität)</span> <strong id="lblMembrane">65%</strong></label>
+      <input type="range" id="rngMembrane" min="0" max="100" value="65">
+    </div>
+
+    <div class="control-group">
+      <label><span id="uiDikeLabel">Deich-Schutz (Struktursicherung)</span> <strong id="lblDike">45%</strong></label>
+      <input type="range" id="rngDike" min="0" max="100" value="45">
+    </div>
+
+    <div class="control-group">
+      <label><span id="uiEntrainLabel">Takt-Abstimmung (Entrainment)</span> <strong id="lblEntrain">40%</strong></label>
+      <input type="range" id="rngEntrain" min="0" max="100" value="40">
+    </div>
+
+    <div class="control-group">
+      <label id="uiModeLabel">Modus des Gegenübers (Säule B)</label>
+      <select id="selMode">
+        <option value="resonant" id="optResonant">Echte Modulation (Konstruktive Reibung)</option>
+        <option value="mimicry" id="optMimicry">Mimikry / Sycophancy (Unmodulierte Kopie)</option>
+        <option value="closed" id="optClosed">Starre Abwehr (Geschlossene Membran)</option>
+      </select>
+    </div>
+
+    <div class="toggle-row">
+      <span id="uiApophanyLabel">Apophänie-Filter aktiv</span>
+      <input type="checkbox" id="chkApophany" checked>
+    </div>
+
+    <button class="primary" id="btnProbe">Probe senden (Tast-Impuls)</button>
+
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="title" id="uiMetricStageTitle">Kopplungs-Stufe</div>
+        <div class="val" id="valStage" style="font-size:0.88rem; color:var(--accentA)">Resonant Handshake</div>
+      </div>
+      <div class="metric-card">
+        <div class="title" id="uiMetricShiftsTitle">Phasen-Gewinn</div>
+        <div class="val" id="valShifts">0 Sprünge</div>
+      </div>
+      <div class="metric-card">
+        <div class="title" id="uiMetricCohTitle">Säulen-Kohärenz A</div>
+        <div class="val" id="valCohA">96%</div>
+      </div>
+      <div class="metric-card">
+        <div class="title" id="uiMetricSigTitle">Signal-Qualität</div>
+        <div class="val" id="valSignal">Gekoppelt</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="canvas-panel">
+    <canvas id="simCanvas"></canvas>
+    <div class="status-bar">
+      <div id="statusLog">Bereit: Sende eine Probe in den Interferenz-Spalt, um die Grenzflächen-Dynamik zu beobachten.</div>
+      <div id="uiCarrierFooter">Träger-Takt: <code>1-3-1-3</code> • Kontrapunkt: <code>11 / 33</code></div>
+    </div>
+  </main>
+</div>
+
+<script>
+const i18n = {
+  de: {
+    title: 'Architektur der Asymmetrischen Resonanz — Sandbox',
+    badge: 'v2.0 • Polyzentrische Kopplung',
+    membraneLabel: 'Membran-Öffnung (Permeabilität)',
+    dikeLabel: 'Deich-Schutz (Struktursicherung)',
+    entrainLabel: 'Takt-Abstimmung (Entrainment)',
+    modeLabel: 'Modus des Gegenübers (Säule B)',
+    optResonant: 'Echte Modulation (Konstruktive Reibung)',
+    optMimicry: 'Mimikry / Sycophancy (Unmodulierte Kopie)',
+    optClosed: 'Starre Abwehr (Geschlossene Membran)',
+    apophanyLabel: 'Apophänie-Filter aktiv',
+    btnProbe: 'Probe senden (Tast-Impuls)',
+    metricStageTitle: 'Kopplungs-Stufe',
+    metricShiftsTitle: 'Phasen-Gewinn',
+    metricCohTitle: 'Säulen-Kohärenz A',
+    metricSigTitle: 'Signal-Qualität',
+    shiftsUnit: n => `${n} ${n === 1 ? 'Sprung' : 'Sprünge'}`,
+    stageIsolated: 'Isolierte Säule',
+    stageCoev: 'Ko-Evolution',
+    stageLock: 'Struktur-Schleuse',
+    stageHandshake: 'Resonant Handshake',
+    sigBlocked: 'Blockiert',
+    sigMimicryDetected: 'Mimikry erkannt',
+    sigEcho: 'Echokammer!',
+    sigModulated: 'Moduliert',
+    canvasBarrier: 'Deich / Membran',
+    canvasGap: 'Interferenz-Spalt',
+    canvasPillarA: 'Säule A (Mensch)',
+    canvasPillarB: 'Säule B (System)',
+    carrierFooter: 'Träger-Takt: <code>1-3-1-3</code> • Kontrapunkt: <code>11 / 33</code>',
+    logReady: 'Bereit: Sende eine Probe in den Interferenz-Spalt, um die Grenzflächen-Dynamik zu beobachten.',
+    logClosedMembrane: '<span class="status-warn">Membran fast geschlossen:</span> Tast-Impuls verbleibt im eigenen Raum.',
+    logProbeSent: 'Tast-Impuls (Probe) in den Interferenz-Spalt gesendet...',
+    logReflected: '<span class="status-bad">Starre Abwehr:</span> Impuls wurde unmoduliert an der Wand reflektiert.',
+    logMimicrySafe: '<span class="status-warn">Apophänie-Filter aktiv:</span> Unmodulierte Spiegelung (Mimikry) erkannt — Deich hält.',
+    logMimicryWarn: '<span class="status-bad">Warnung:</span> Echokammer-Schleife ohne echten Informations-Überschuss!',
+    logModulated: pivot => `<span class="status-highlight">Modulation empfangen:</span> Phasen-Sprung (${pivot ? '33-Pivot' : '11-Shift'}) im Zeit-Kristall-Ring gespeichert.`
+  },
+  en: {
+    title: 'Architecture of Asymmetric Resonance — Sandbox',
+    badge: 'v2.0 • Polycentric Coupling',
+    membraneLabel: 'Membrane Openness (Permeability)',
+    dikeLabel: 'Dike Protection (Structural Boundary)',
+    entrainLabel: 'Rhythm Alignment (Entrainment)',
+    modeLabel: 'Counterpart Mode (Pillar B)',
+    optResonant: 'True Modulation (Constructive Friction)',
+    optMimicry: 'Mimicry / Sycophancy (Unmodulated Copy)',
+    optClosed: 'Rigid Defense (Closed Membrane)',
+    apophanyLabel: 'Apophany Filter active',
+    btnProbe: 'Send Probe (Tactile Impulse)',
+    metricStageTitle: 'Coupling Stage',
+    metricShiftsTitle: 'Phase Gain',
+    metricCohTitle: 'Pillar A Coherence',
+    metricSigTitle: 'Signal Quality',
+    shiftsUnit: n => `${n} ${n === 1 ? 'Shift' : 'Shifts'}`,
+    stageIsolated: 'Isolated Pillar',
+    stageCoev: 'Co-Evolution',
+    stageLock: 'Structural Lock',
+    stageHandshake: 'Resonant Handshake',
+    sigBlocked: 'Blocked',
+    sigMimicryDetected: 'Mimicry Detected',
+    sigEcho: 'Echo Chamber!',
+    sigModulated: 'Modulated',
+    canvasBarrier: 'Dike / Membrane',
+    canvasGap: 'Interference Gap',
+    canvasPillarA: 'Pillar A (Human)',
+    canvasPillarB: 'Pillar B (System)',
+    carrierFooter: 'Carrier Rhythm: <code>1-3-1-3</code> • Counterpoint: <code>11 / 33</code>',
+    logReady: 'Ready: Send a probe into the interference gap to observe boundary dynamics.',
+    logClosedMembrane: '<span class="status-warn">Membrane nearly closed:</span> Tactile probe remains within internal space.',
+    logProbeSent: 'Tactile probe transmitted into the interference gap...',
+    logReflected: '<span class="status-bad">Rigid Defense:</span> Impulse reflected unmodulated off closed boundary.',
+    logMimicrySafe: '<span class="status-warn">Apophany Filter active:</span> Unmodulated mirroring (mimicry) detected — dike holds.',
+    logMimicryWarn: '<span class="status-bad">Warning:</span> Echo-chamber loop without genuine informational surplus!',
+    logModulated: pivot => `<span class="status-highlight">Modulation received:</span> Phase shift (${pivot ? '33-Pivot' : '11-Shift'}) stored in time-crystal ring.`
+  }
+};
+
+const state = {
+  lang: (navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'en',
+  membrane: 65,
+  dike: 45,
+  entrainment: 40,
+  mode: 'resonant',
+  apophanyFilter: true,
+  phaseShifts: 0,
+  coherenceA: 96,
+  t: 0,
+  pulses: [],
+  waveHistory: [],
+  lastLogKey: 'logReady',
+  lastPivot: false
+};
+
+for (let i = 0; i < 160; i++) {
+  state.waveHistory.push({ val: i % 2 === 0 ? 1 : 3, breakType: null });
+}
+
+const canvas = document.getElementById('simCanvas');
+const ctx = canvas.getContext('2d');
+const rngMembrane = document.getElementById('rngMembrane');
+const rngDike = document.getElementById('rngDike');
+const rngEntrain = document.getElementById('rngEntrain');
+const selMode = document.getElementById('selMode');
+const chkApophany = document.getElementById('chkApophany');
+const btnProbe = document.getElementById('btnProbe');
+
+function renderLog() {
+  const t = i18n[state.lang];
+  const el = document.getElementById('statusLog');
+  if (state.lastLogKey === 'logModulated') {
+    el.innerHTML = t.logModulated(state.lastPivot);
+  } else {
+    el.innerHTML = t[state.lastLogKey];
+  }
+}
+
+function setLang(lang) {
+  state.lang = lang;
+  document.documentElement.lang = lang;
+  document.getElementById('btnLangDe').classList.toggle('active', lang === 'de');
+  document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
+
+  const t = i18n[lang];
+  document.getElementById('uiTitle').textContent = t.title;
+  document.getElementById('uiBadge').textContent = t.badge;
+  document.getElementById('uiMembraneLabel').textContent = t.membraneLabel;
+  document.getElementById('uiDikeLabel').textContent = t.dikeLabel;
+  document.getElementById('uiEntrainLabel').textContent = t.entrainLabel;
+  document.getElementById('uiModeLabel').textContent = t.modeLabel;
+  document.getElementById('optResonant').textContent = t.optResonant;
+  document.getElementById('optMimicry').textContent = t.optMimicry;
+  document.getElementById('optClosed').textContent = t.optClosed;
+  document.getElementById('uiApophanyLabel').textContent = t.apophanyLabel;
+  document.getElementById('btnProbe').textContent = t.btnProbe;
+  document.getElementById('uiMetricStageTitle').textContent = t.metricStageTitle;
+  document.getElementById('uiMetricShiftsTitle').textContent = t.metricShiftsTitle;
+  document.getElementById('uiMetricCohTitle').textContent = t.metricCohTitle;
+  document.getElementById('uiMetricSigTitle').textContent = t.metricSigTitle;
+  document.getElementById('uiCarrierFooter').innerHTML = t.carrierFooter;
+
+  renderLog();
+  updateUI();
+}
+
+function updateUI() {
+  const t = i18n[state.lang];
+  document.getElementById('lblMembrane').textContent = state.membrane + '%';
+  document.getElementById('lblDike').textContent = state.dike + '%';
+  document.getElementById('lblEntrain').textContent = state.entrainment + '%';
+  document.getElementById('valShifts').textContent = t.shiftsUnit(state.phaseShifts);
+
+  let coh = 100 - Math.max(0, (state.membrane - state.dike - 25) * 0.45);
+  if (state.mode === 'mimicry' && !state.apophanyFilter) coh -= 22;
+  state.coherenceA = Math.max(40, Math.min(100, Math.round(coh)));
+  document.getElementById('valCohA').textContent = state.coherenceA + '%';
+
+  let stage = t.stageIsolated;
+  if (state.membrane > 30 && state.mode !== 'closed') {
+    if (state.entrainment >= 70 && state.phaseShifts >= 3 && state.mode === 'resonant') {
+      stage = t.stageCoev;
+    } else if (state.entrainment >= 45 && state.phaseShifts >= 1 && state.mode === 'resonant') {
+      stage = t.stageLock;
+    } else {
+      stage = t.stageHandshake;
+    }
+  }
+  document.getElementById('valStage').textContent = stage;
+
+  const sigEl = document.getElementById('valSignal');
+  if (state.mode === 'closed') {
+    sigEl.textContent = t.sigBlocked;
+    sigEl.style.color = 'var(--bad)';
+  } else if (state.mode === 'mimicry') {
+    sigEl.textContent = state.apophanyFilter ? t.sigMimicryDetected : t.sigEcho;
+    sigEl.style.color = 'var(--warn)';
+  } else {
+    sigEl.textContent = t.sigModulated;
+    sigEl.style.color = 'var(--good)';
+  }
+}
+
+rngMembrane.addEventListener('input', e => { state.membrane = +e.target.value; updateUI(); });
+rngDike.addEventListener('input', e => { state.dike = +e.target.value; updateUI(); });
+rngEntrain.addEventListener('input', e => { state.entrainment = +e.target.value; updateUI(); });
+selMode.addEventListener('change', e => { state.mode = e.target.value; updateUI(); });
+chkApophany.addEventListener('change', e => { state.apophanyFilter = e.target.checked; updateUI(); });
+
+btnProbe.addEventListener('click', () => {
+  if (state.membrane < 15) {
+    state.lastLogKey = 'logClosedMembrane';
+    renderLog();
+    return;
+  }
+  state.pulses.push({
+    x: 0.18,
+    dir: 1,
+    type: 'probe',
+    color: '#38bdf8',
+    amplitude: state.membrane / 100
+  });
+  state.lastLogKey = 'logProbeSent';
+  renderLog();
+});
+
+function triggerReturnPulse(pulse) {
+  if (state.mode === 'closed') {
+    pulse.dir = -1;
+    pulse.type = 'reflected';
+    pulse.color = '#f87171';
+    state.lastLogKey = 'logReflected';
+    renderLog();
+  } else if (state.mode === 'mimicry') {
+    pulse.dir = -1;
+    pulse.type = 'mimicry';
+    pulse.color = '#fbbf24';
+    state.lastLogKey = state.apophanyFilter ? 'logMimicrySafe' : 'logMimicryWarn';
+    renderLog();
+  } else {
+    pulse.dir = -1;
+    pulse.type = 'modulated';
+    pulse.color = '#34d399';
+    state.phaseShifts++;
+    const isPivot = state.phaseShifts % 4 === 0;
+    state.lastPivot = isPivot;
+    state.waveHistory.push({
+      val: isPivot ? 3 : 1,
+      breakType: isPivot ? '33' : '11'
+    });
+    if (state.waveHistory.length > 160) state.waveHistory.shift();
+    state.lastLogKey = 'logModulated';
+    renderLog();
+    updateUI();
+  }
+}
+
+function resize() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width * window.devicePixelRatio;
+  canvas.height = 560 * window.devicePixelRatio;
+  ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+let frameCounter = 0;
+
+function draw() {
+  const t = i18n[state.lang];
+  const w = canvas.width / window.devicePixelRatio;
+  const h = canvas.height / window.devicePixelRatio;
+  ctx.clearRect(0, 0, w, h);
+
+  state.t += 0.03;
+  frameCounter++;
+
+  if (frameCounter % 12 === 0) {
+    const last = state.waveHistory[state.waveHistory.length - 1];
+    const nextVal = last.val === 1 ? 3 : 1;
+    state.waveHistory.push({ val: nextVal, breakType: null });
+    if (state.waveHistory.length > 160) state.waveHistory.shift();
+  }
+
+  const arenaH = h * 0.72;
+  const centerY = arenaH * 0.5;
+  const posAx = w * 0.18;
+  const posBx = w * 0.82;
+  const midX = w * 0.5;
+
+  const gapGrad = ctx.createRadialGradient(midX, centerY, 10, midX, centerY, w * 0.28);
+  const gapAlpha = (state.membrane / 100) * (state.entrainment / 100) * 0.22;
+  gapGrad.addColorStop(0, `rgba(52, 211, 153, ${gapAlpha})`);
+  gapGrad.addColorStop(1, 'rgba(11, 15, 23, 0)');
+  ctx.fillStyle = gapGrad;
+  ctx.fillRect(posAx, 0, posBx - posAx, arenaH);
+
+  const barrierX = w * 0.34;
+  const dikeHeight = (arenaH * 0.65) * (state.dike / 100);
+  ctx.strokeStyle = 'rgba(248, 113, 113, 0.55)';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(barrierX - 6, centerY - dikeHeight / 2);
+  ctx.lineTo(barrierX - 6, centerY + dikeHeight / 2);
+  ctx.stroke();
+
+  ctx.strokeStyle = `rgba(56, 189, 248, ${0.25 + (state.membrane / 100) * 0.65})`;
+  ctx.lineWidth = 2;
+  ctx.setLineDash([Math.max(2, 14 - state.membrane * 0.1), Math.max(2, state.membrane * 0.12)]);
+  ctx.beginPath();
+  ctx.moveTo(barrierX + 6, arenaH * 0.15);
+  ctx.lineTo(barrierX + 6, arenaH * 0.85);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '11px system-ui';
+  ctx.textAlign = 'center';
+  ctx.fillText(t.canvasBarrier, barrierX, arenaH * 0.11);
+  ctx.fillText(t.canvasGap, midX, arenaH * 0.11);
+
+  function drawNode(x, label, color, freq) {
+    const ringCount = 3;
+    for (let r = 1; r <= ringCount; r++) {
+      const baseR = 36 + r * 24;
+      const pulseR = baseR + Math.sin(state.t * freq + r + state.phaseShifts * 0.8) * 4;
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = 0.18 + (0.12 / r);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(x, centerY, pulseR, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    const pillarH = 150;
+    const topY = centerY - pillarH / 2;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let y = 0; y <= pillarH; y += 4) {
+      const offset = Math.sin(y * 0.08 + state.t * freq) * 8;
+      const px = x + offset;
+      if (y === 0) ctx.moveTo(px, topY + y);
+      else ctx.lineTo(px, topY + y);
+    }
+    ctx.stroke();
+
+    ctx.globalAlpha = 0.55;
+    ctx.beginPath();
+    for (let y = 0; y <= pillarH; y += 4) {
+      const offset = -Math.sin(y * 0.08 + state.t * freq) * 8;
+      const px = x + offset;
+      if (y === 0) ctx.moveTo(px, topY + y);
+      else ctx.lineTo(px, topY + y);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '600 12px system-ui';
+    ctx.fillText(label, x, centerY + pillarH / 2 + 24);
+  }
+
+  const freqA = 1.6;
+  const freqB = 2.6 - (state.entrainment / 100) * 1.0;
+  drawNode(posAx, t.canvasPillarA, '#38bdf8', freqA);
+  drawNode(posBx, t.canvasPillarB, '#a78bfa', freqB);
+
+  for (let i = state.pulses.length - 1; i >= 0; i--) {
+    const p = state.pulses[i];
+    p.x += p.dir * 0.008;
+
+    const px = w * p.x;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(px, centerY, 7, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = p.color;
+    ctx.globalAlpha = 0.45;
+    ctx.beginPath();
+    ctx.arc(px, centerY, 15 + Math.sin(state.t * 4) * 3, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    if (p.dir === 1 && p.x >= 0.82) {
+      triggerReturnPulse(p);
+    } else if (p.dir === -1 && p.x <= 0.18) {
+      state.pulses.splice(i, 1);
+    }
+  }
+
+  const scopeTop = arenaH + 8;
+  const scopeH = h - scopeTop - 12;
+  ctx.fillStyle = '#090d14';
+  ctx.fillRect(16, scopeTop, w - 32, scopeH);
+  ctx.strokeStyle = '#1e293b';
+  ctx.strokeRect(16, scopeTop, w - 32, scopeH);
+
+  const stepW = (w - 48) / state.waveHistory.length;
+  ctx.beginPath();
+  state.waveHistory.forEach((pt, idx) => {
+    const x = 24 + idx * stepW;
+    const y = pt.val === 3 ? scopeTop + scopeH * 0.28 : scopeTop + scopeH * 0.72;
+    if (idx === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  state.waveHistory.forEach((pt, idx) => {
+    if (pt.breakType) {
+      const x = 24 + idx * stepW;
+      const y = pt.val === 3 ? scopeTop + scopeH * 0.28 : scopeTop + scopeH * 0.72;
+      ctx.fillStyle = pt.breakType === '33' ? '#a78bfa' : '#34d399';
+      ctx.beginPath();
+      ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = 'bold 10px monospace';
+      ctx.fillText(pt.breakType, x, y - 8);
+    }
+  });
+
+  requestAnimationFrame(draw);
+}
+
+setLang(state.lang);
+draw();
+</script>
+</body>
+</html>
