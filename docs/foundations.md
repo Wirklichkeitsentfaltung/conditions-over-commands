@@ -30,22 +30,7 @@ Each of these four disciplines investigates the same fundamental problem at its 
 3. **Constructive Emergence (The "Between"):**
    Only the interplay of all four mechanisms transforms the interface from a mere containment barrier into a resilient generator of novel insight (*stereoscopic insight*).
 
-## 4. The Relational Foundation
-From I–Thou to Conditions for Coexistence
-
-Martin Buber’s dialogical philosophy serves as a significant philosophical reference point for the development of this architecture.
-
-In particular, his understanding of the relationship between "I" and "Thou" as well as the relational "between"—opens up a perspective that transcends the instrumental treatment of the "other."
-
-"Conditions over Commands" does not translate this concept directly into a technical equation; rather, it uses it to formulate a modern architectural question:
-
-**How ​​can diverse human and technical information processes enter into a relationship with one another, maintain their autonomy, and establish conditions for viable cooperation?**
-
-The architecture does not attempt to technically force a genuine dialogical encounter. Instead, it shapes the conditions under which communication, the recognition of diversity, and cooperation become possible.
-
-### I. Beyond Control: Conditions for Coexistence
-
-Moving from the control of individual intelligent systems toward the structural facilitation of their cooperation.
+* **Beyond Control: Conditions for Coexistence** Moving from the control of individual intelligent systems toward the structural facilitation of their cooperation.
 The security of future intelligent information processes cannot rely solely on the control of individual systems.
 As diverse systems interact more extensively and collaborate on complex tasks, the importance of shared, transparent, and verifiable conditions for interaction grows.
 
@@ -56,9 +41,9 @@ A viable architecture must therefore enable both:
 
 The architecture does not generate the encounter itself; rather, it creates the conditions under which an encounter remains possible.
 
-### II. Objectives
+## 4. Objective
 
-1. "Conditions over Commands" enables AI systems to organize cooperation based on explicit compatibility rather than mere adherence to instructions. This helps reduce the effort required for coordination and minimizes integrity violations, all without unnecessarily restricting the autonomy of the processes involved. 2. Not the abolition of safety boundaries, but rather their integration into an infrastructure that makes conflicts visible, preserves differences, and enables cooperation—without forcing it.
+"Conditions over Commands" enables AI systems to organize cooperation based on explicit compatibility rather than mere adherence to instructions. This helps reduce the effort required for coordination and minimizes integrity violations, all without unnecessarily restricting the autonomy of the processes involved. 2. Not the abolition of safety boundaries, but rather their integration into an infrastructure that makes conflicts visible, preserves differences, and enables cooperation—without forcing it.
    
 ## 5. Coexistence and Integrity: Compatibility of Different Realities
 
